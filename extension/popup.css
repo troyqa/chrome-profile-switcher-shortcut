@@ -1,0 +1,170 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1f1f1f;
+  --muted: #5f6368;
+  --border: #e3e3e3;
+  --hover: #f1f3f4;
+  --selected: #e8f0fe;
+  --accent: #1a73e8;
+  --badge: #eceff1;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #202124;
+    --fg: #e8eaed;
+    --muted: #9aa0a6;
+    --border: #3c4043;
+    --hover: #2d2e31;
+    --selected: #283a55;
+    --accent: #8ab4f8;
+    --badge: #3c4043;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+#filter {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+
+#list {
+  max-height: 360px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.profile:hover {
+  background: var(--hover);
+}
+
+.profile.selected {
+  background: var(--selected);
+}
+
+.profile.current {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.key {
+  width: 18px;
+  flex: none;
+  border-radius: 4px;
+  background: var(--badge);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.avatar {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--muted);
+  color: #fff;
+  font-weight: 600;
+  object-fit: cover;
+}
+
+.text {
+  min-width: 0;
+  flex: 1;
+}
+
+.name,
+.account {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  font-weight: 500;
+}
+
+.account {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status {
+  flex: none;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.status.open::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #34a853;
+  content: '';
+  vertical-align: middle;
+}
+
+#message {
+  padding: 12px;
+  color: var(--muted);
+}
+
+#message code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--badge);
+  color: var(--fg);
+}
+
+#message h2 {
+  margin: 0 0 6px;
+  color: var(--fg);
+  font-size: 13px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
