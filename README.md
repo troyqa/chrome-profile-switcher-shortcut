@@ -31,17 +31,19 @@ Requires Node.js 18+.
 
 2. In **every profile** you want to switch from or to: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the `extension/` folder. The manifest pins the extension ID, so it is the same in every profile.
 
-3. Set shortcuts at `chrome://extensions/shortcuts`.
+3. Optionally change shortcuts at `chrome://extensions/shortcuts`.
 
 Re-run step 1 after moving the project folder or switching Node versions. To remove: `npm run uninstall-host`.
 
 ## Commands
 
-| Command | Behaviour |
-|---|---|
-| Open the profile switcher | Popup: ↑/↓ + Enter, `1`–`9` to jump, type to filter. Preselects the last used profile. |
-| Switch to the last used profile | Toggles between the two most recent profiles. |
-| Switch to the next / previous open profile | Cycles through profiles that have windows open. |
+| Command | Default (Mac / Win, Linux) | Behaviour |
+|---|---|---|
+| Open the profile switcher | `⌥A` / `Alt+A` | Popup: `1`–`9` to jump, ↑/↓ + Enter, type to filter. Preselects the last used profile. |
+| Switch to the last used profile | `⌥S` / `Alt+S` | Toggles between the two most recent profiles. |
+| Switch to the next / previous open profile | unset | Cycles through profiles that have windows open. |
+
+Defaults are chosen to be reachable with one hand. Chrome skips a default that another extension already uses; check `chrome://extensions/shortcuts`.
 
 If there's nothing to jump to, the last three commands open the popup instead.
 

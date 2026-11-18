@@ -18,10 +18,18 @@
   },
   "commands": {
     "_execute_action": {
-      "description": "Open the profile switcher"
+      "description": "Open the profile switcher",
+      "suggested_key": {
+        "default": "Alt+A",
+        "mac": "Alt+A"
+      }
     },
     "last-used-profile": {
-      "description": "Switch to the last used profile"
+      "description": "Switch to the last used profile",
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Alt+S"
+      }
     },
     "next-profile": {
       "description": "Switch to the next open profile"
