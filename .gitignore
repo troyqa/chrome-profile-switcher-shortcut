@@ -4,3 +4,4 @@ node_modules/
 host/run-host.sh
 host/run-host.bat
 host/*.json
+dist/

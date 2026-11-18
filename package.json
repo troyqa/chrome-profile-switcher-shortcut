@@ -9,8 +9,14 @@
   },
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
+    "build-host": "node scripts/build-host.js",
     "install-host": "node scripts/install.js",
+    "install-host:dev": "node scripts/install.js --dev",
     "uninstall-host": "node scripts/install.js --uninstall",
     "gen-key": "node scripts/gen-key.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6"
   }
 }

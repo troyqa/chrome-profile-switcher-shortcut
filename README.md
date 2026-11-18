@@ -21,19 +21,25 @@ Profile B: extension B ◀── helper B ◀───────────�
 
 ## Install
 
-Requires Node.js 18+.
+Requires Node.js 18+ to build (Node 24 recommended).
 
-1. Register the helper with Chrome:
+1. Build and register the helper:
 
    ```sh
-   npm run install-host            # or: node scripts/install.js --browser chrome
+   npm install
+   npm run install-host
    ```
 
-2. In **every profile** you want to switch from or to: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the `extension/` folder. The manifest pins the extension ID, so it is the same in every profile.
+   This builds a standalone executable and installs it outside the project, so it keeps working after Node upgrades:
+   - macOS: `~/Library/Application Support/chrome-profile-switcher/bin/`
+   - Windows: `%APPDATA%\chrome-profile-switcher\bin\`
+   - Linux: `~/.config/chrome-profile-switcher/bin/`
+
+2. In **every profile** you want to switch from or to: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the `extension/` folder. The manifest pins the extension ID, so it is the same in every profile. Keep the project folder in place: Chrome loads the extension from it.
 
 3. Optionally change shortcuts at `chrome://extensions/shortcuts`.
 
-Re-run step 1 after moving the project folder or switching Node versions. To remove: `npm run uninstall-host`.
+After changing helper code, run `npm run install-host` again and click **Reload** on the extension. To remove everything: `npm run uninstall-host`.
 
 ## Commands
 
@@ -50,7 +56,9 @@ If there's nothing to jump to, the last three commands open the popup instead.
 ## Development
 
 ```sh
-npm test
+npm test                                      # unit + two-profile end-to-end test
+npm run install-host:dev                      # run the helper from source instead of a binary
+HOST_BIN=dist/profile-switcher-host npm test  # e2e test against a built binary
 ```
 
 Helper logs and state live in `~/Library/Application Support/chrome-profile-switcher/` (macOS), `%APPDATA%\chrome-profile-switcher\` (Windows) or `~/.config/chrome-profile-switcher/` (Linux).
