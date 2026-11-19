@@ -91,6 +91,18 @@ test('two profiles identify, focus each other and notice when one closes', async
   assert.equal((await a.call('switchRecent')).method, 'focused');
   assert.equal(b.focusRequests, 3);
 
+  // B became the active profile, so A is the one whose tabs may be unloaded.
+  const infoA = await a.call('discardInfo');
+  assert.equal(infoA.selfDir, 'Default');
+  assert.equal(infoA.activeDir, 'Profile 1');
+  assert.ok(infoA.switchedAt > 0);
+  assert.deepEqual(infoA.settings, { discardAfterMinutes: 15, excludedSites: [] });
+
+  // Settings are validated and shared between profiles.
+  const saved = await a.call('setSettings', { settings: { discardAfterMinutes: 30, excludedSites: ['https://www.slack.com/x'] } });
+  assert.deepEqual(saved.settings, { discardAfterMinutes: 30, excludedSites: ['slack.com'] });
+  assert.deepEqual((await b.call('getSettings')).settings, saved.settings);
+
   await b.stop();
   assert.deepEqual(status(await a.call('list')), ['Work:current', 'Personal:closed']);
   assert.equal((await a.call('cycle', { direction: 1 })).reason, 'no-other-open-profiles');

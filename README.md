@@ -53,6 +53,14 @@ Defaults are chosen to be reachable with one hand. Chrome skips a default that a
 
 If there's nothing to jump to, the last three commands open the popup instead.
 
+## Unloading tabs of inactive profiles
+
+A profile becomes inactive when you switch to another Chrome profile (switching to another app doesn't count). After it has been inactive for 15 minutes, its tabs are unloaded: they stay in the tab strip and reload when opened, but stop using memory.
+
+Never unloaded: the active tab of each window, pinned tabs, tabs playing audio, and non-web pages.
+
+Settings (popup → **Settings**, shared by all profiles): the delay, and sites that should never be unloaded (e.g. `slack.com`, which also covers its subdomains).
+
 ## Development
 
 ```sh

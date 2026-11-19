@@ -8,6 +8,7 @@ import { log } from './lib/log.js';
 import { createNativeChannel } from './lib/native-messaging.js';
 import { findProfileByToken, listProfiles, readAvatar } from './lib/profiles.js';
 import { pickCycleTarget, pickRecentTarget, pushRecent, rankRecent } from './lib/selection.js';
+import { DEFAULT_SETTINGS, normalizeSettings } from './lib/settings.js';
 import { loadState, updateState } from './lib/state.js';
 
 const PROBE_TIMEOUT_MS = 300;
@@ -63,8 +64,17 @@ async function handle(msg) {
     case 'switchRecent':
       return switchRecent();
     case 'activated':
-      if (self) updateState((s) => (s.mru = pushRecent(s.mru, { browserId: self.browser.id, dir: self.dir })));
+      if (self) recordActivation(self);
       return {};
+    case 'discardInfo':
+      return discardInfo();
+    case 'getSettings':
+      return { settings: normalizeSettings(loadState().settings ?? DEFAULT_SETTINGS) };
+    case 'setSettings': {
+      const settings = normalizeSettings(msg.settings);
+      updateState((s) => (s.settings = settings));
+      return { settings };
+    }
     default:
       throw new Error(`Unknown message type: ${msg?.type}`);
   }
@@ -227,6 +237,27 @@ async function switchRecent() {
   const target = pickRecentTarget(rankRecent(loadState().mru, me.browser.id), me.dir, valid);
   if (!target) return { ok: false, reason: 'no-recent-profile' };
   return switchTo(target);
+}
+
+function recordActivation(me) {
+  updateState((s) => {
+    const previous = rankRecent(s.mru, me.browser.id)[0];
+    s.mru = pushRecent(s.mru, { browserId: me.browser.id, dir: me.dir });
+    // When the active profile changes; tab unloading counts inactivity from here.
+    if (previous !== me.dir) s.switchedAt = { ...s.switchedAt, [me.browser.id]: Date.now() };
+  });
+}
+
+/** What the extension needs to decide whether to unload this profile's tabs. */
+function discardInfo() {
+  const me = requireSelf();
+  const state = loadState();
+  return {
+    selfDir: me.dir,
+    activeDir: rankRecent(state.mru, me.browser.id)[0] ?? null,
+    switchedAt: state.switchedAt?.[me.browser.id] ?? 0,
+    settings: normalizeSettings(state.settings ?? DEFAULT_SETTINGS),
+  };
 }
 
 // --- helpers ----------------------------------------------------------------

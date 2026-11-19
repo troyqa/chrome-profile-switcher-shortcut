@@ -170,5 +170,10 @@ document.getElementById('shortcuts').addEventListener('click', (event) => {
   chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
 });
 
+document.getElementById('settings').addEventListener('click', (event) => {
+  event.preventDefault();
+  chrome.runtime.openOptionsPage();
+});
+
 filterInput.focus();
 load();

@@ -1,6 +1,9 @@
 // Bridges the popup and keyboard commands to the native host. The open native port
 // also keeps this service worker alive, so other profiles can ask us to focus a window.
+import { inactiveForMs, selectTabsToDiscard } from './discard.js';
+
 const HOST_NAME = 'com.profile_switcher.host';
+const INACTIVITY_ALARM = 'inactivity-check';
 const REQUEST_TIMEOUT_MS = 8000;
 const MAX_RECONNECT_DELAY_MS = 60_000;
 
@@ -112,8 +115,42 @@ chrome.commands.onCommand.addListener((command) => {
 let activatedTimer = null;
 chrome.windows.onFocusChanged.addListener((windowId) => {
   if (windowId === chrome.windows.WINDOW_ID_NONE) return;
+  chrome.storage.session.remove('blurredAt');
   clearTimeout(activatedTimer);
   activatedTimer = setTimeout(() => call('activated').catch(() => {}), 300);
+});
+
+// --- unloading tabs of inactive profiles -------------------------------------
+
+/** Runs every minute: unloads this profile's tabs once it has been inactive long enough. */
+async function checkInactivity() {
+  const windows = await chrome.windows.getAll();
+  if (windows.length === 0) return;
+  if (windows.some((w) => w.focused)) {
+    await chrome.storage.session.remove('blurredAt');
+    return;
+  }
+  const now = Date.now();
+  let { blurredAt } = await chrome.storage.session.get('blurredAt');
+  if (!blurredAt) {
+    blurredAt = now;
+    await chrome.storage.session.set({ blurredAt });
+  }
+
+  const info = await call('discardInfo');
+  if (!info.ok) return;
+  const inactive = inactiveForMs({ now, blurredAt, ...info });
+  if (inactive < info.settings.discardAfterMinutes * 60_000) return;
+
+  const tabs = selectTabsToDiscard(await chrome.tabs.query({}), info.settings.excludedSites);
+  for (const tab of tabs) await chrome.tabs.discard(tab.id).catch(() => {});
+}
+
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === INACTIVITY_ALARM) checkInactivity().catch((err) => console.warn('[profile-switcher]', err));
+});
+chrome.alarms.get(INACTIVITY_ALARM).then((alarm) => {
+  if (!alarm) chrome.alarms.create(INACTIVITY_ALARM, { periodInMinutes: 1 });
 });
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
