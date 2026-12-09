@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Profile Switcher",
+  "version": "0.1.0",
+  "description": "Switch between Chrome profiles with a keyboard shortcut.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuONKMvx4Pvnx296dxRRxkdKf6WY6K+eBxMStJHQDQhQTMN46tnnz0dfSmlLC3LBGDcZMLpGLYV4+W7hjpKmJrXXeHcbUpok6JEtxgVEDjs03CfO4t+IkS5Maf2dbQz6v1G8B6Tsq7x3vfJU/p/AoHyuyB4cDTz6wnZNPV8g9GvvV49PqiGiUNF0zv2n/In91xbitrioaO/wZB8wEA4WR2wuKOEPr/LuJ3XxLgqWwdGVWGrPx7fxEKGlv3+R55eOCqSpKeZUIXYN7/T7WZGhU6WhPOvgmwphkIxs7RKUdTpL78ly5P4Oamj0+3EeXryYSGknYmH7WqTwXirXKQE0uDwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "tabs",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Switch profile",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "commands": {
+    "_execute_action": {
+      "description": "Open the profile switcher",
+      "suggested_key": {
+        "default": "Alt+A",
+        "mac": "Alt+A"
+      }
+    },
+    "last-used-profile": {
+      "description": "Switch to the last used profile",
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Alt+S"
+      }
+    },
+    "next-profile": {
+      "description": "Switch to the next open profile"
+    },
+    "previous-profile": {
+      "description": "Switch to the previous open profile"
+    }
+  }
+}

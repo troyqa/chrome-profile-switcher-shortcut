@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Profile Switcher settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <form id="form">
+      <h2>Unload tabs of inactive profiles</h2>
+      <p class="hint">
+        When you haven't used a profile for this long, its tabs are unloaded to free memory. They stay in the tab
+        strip and reload when you open them. Active, pinned and audio-playing tabs are never unloaded.
+      </p>
+
+      <label for="minutes">Unload after</label>
+      <div class="row">
+        <input id="minutes" type="number" min="1" max="1440" step="1" required />
+        <span>minutes of inactivity</span>
+      </div>
+
+      <label for="sites">Never unload these sites</label>
+      <textarea id="sites" rows="8" spellcheck="false" placeholder="slack.com&#10;mail.google.com"></textarea>
+      <p class="hint">One site per line. Subdomains are included: <code>google.com</code> also covers <code>mail.google.com</code>.</p>
+
+      <div class="row">
+        <button type="submit">Save</button>
+        <span id="status" role="status"></span>
+      </div>
+      <p class="hint">Settings are shared by all profiles.</p>
+    </form>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
