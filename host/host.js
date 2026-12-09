@@ -26,6 +26,7 @@ let self = null;
 let server = null;
 let serverEndpoint = null;
 let focusSeq = 0;
+let chromeDataBlocked = false;
 const pendingFocus = new Map();
 
 log('started', { extensionId, argv: process.argv.slice(2) });
@@ -181,7 +182,11 @@ async function isOpen(browser, dir) {
 // --- commands ---------------------------------------------------------------
 
 async function list() {
-  if (!self) return { needsSetup: true, candidates: setupCandidates() };
+  if (!self) {
+    const candidates = setupCandidates();
+    if (candidates.length === 0 && chromeDataBlocked) throw new Error(`EPERM: macOS blocked access to browser data (${process.execPath})`);
+    return { needsSetup: true, candidates };
+  }
   const ranked = rankRecent(loadState().mru, self.browser.id);
   const profiles = await Promise.all(
     safeListProfiles(self.browser).map(async (p) => ({
@@ -267,6 +272,8 @@ function safeListProfiles(browser) {
     return listProfiles(browser.userDataDir);
   } catch (err) {
     log('cannot read profiles', browser.id, err.message);
+    // macOS 27+ blocks other apps from reading browser data unless granted Full Disk Access.
+    if (err.code === 'EPERM') chromeDataBlocked = true;
     return [];
   }
 }

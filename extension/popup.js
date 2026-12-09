@@ -132,6 +132,13 @@ function showError(error = 'Unknown error') {
     showMessage(
       '<h2>Helper not installed</h2>Run <code>npm run install-host</code> in the project folder, then reload this extension.',
     );
+  } else if (/EPERM/.test(error)) {
+    const helperPath = /\((.+)\)$/.exec(error)?.[1] ?? 'the profile-switcher-host helper';
+    showMessage(
+      '<h2>macOS is blocking the helper</h2>macOS doesn’t let other apps read Chrome’s data without permission. ' +
+        'Open <b>System Settings → Privacy &amp; Security → Full Disk Access</b>, click <b>+</b>, press <b>⌘⇧G</b> and paste:' +
+        `<p><code>${escapeHtml(helperPath)}</code></p>Then reload this extension. Re-grant after every <code>npm run install-host</code>.`,
+    );
   } else {
     showMessage(`<h2>Something went wrong</h2>${escapeHtml(error)}`);
   }

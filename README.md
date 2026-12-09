@@ -35,6 +35,8 @@ Requires Node.js 18+ to build (Node 24 recommended).
    - Windows: `%APPDATA%\chrome-profile-switcher\bin\`
    - Linux: `~/.config/chrome-profile-switcher/bin/`
 
+   **macOS 27+:** macOS blocks other apps from reading Chrome's data, so the helper needs **Full Disk Access**: System Settings → Privacy & Security → Full Disk Access → **+** → ⌘⇧G → `~/Library/Application Support/chrome-profile-switcher/bin/profile-switcher-host`. The grant is tied to the build, so repeat it after each `npm run install-host`.
+
 2. In **every profile** you want to switch from or to: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the `extension/` folder. The manifest pins the extension ID, so it is the same in every profile. Keep the project folder in place: Chrome loads the extension from it.
 
 3. Optionally change shortcuts at `chrome://extensions/shortcuts`.
